@@ -1360,3 +1360,51 @@ summary:focus-visible {
         gap: 1.75rem;
     }
 }
+/* ==========================================================================
+   15. Contact Page — Hero Section (Mobile-First)
+   ========================================================================== */
+.contact-hero {
+    background-color: var(--bg-espresso);
+    color: var(--ink-light);
+    padding: 3.5rem 1.25rem;
+}
+
+.contact-hero-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.contact-hero .eyebrow {
+    color: #E5A97B;
+    margin-bottom: 0.5rem;
+}
+
+.contact-hero h1 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+}
+
+.contact-hero h1 em {
+    font-style: italic;
+    color: #E5A97B;
+}
+
+.contact-hero-lead {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-light-muted);
+    max-width: 38rem;
+    margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .contact-hero {
+        padding: 4.5rem 2rem;
+    }
+
+    .contact-hero h1 {
+        font-size: 3rem;
+    }
+}
