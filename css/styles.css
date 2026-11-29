@@ -1,0 +1,87 @@
+/* ==========================================================================
+   1. Custom Properties & Base Reset (Mobile-First)
+   ========================================================================== */
+:root {
+    --bg-cream: #FCF9F5;
+    --bg-stone: #EFECE6;
+    --bg-peach: #F7E9DD;
+    --bg-espresso: #2B241E;
+    --bg-espresso-card: #342C25;
+
+    --ink-dark: #2B241E;
+    --ink-body: #554D46;
+    --ink-muted: #7C736A;
+    --ink-light: #FAF7F2;
+    --ink-light-muted: #C8BFB6;
+
+    --terracotta: #C56B2B;
+    --terracotta-hover: #A8571E;
+    --sage: #879680;
+    --sage-hover: #73826C;
+
+    --border-light: #E6DFD5;
+    --border-dark: rgba(255, 255, 255, 0.14);
+
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --max-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    background-color: var(--bg-cream);
+}
+
+img,
+picture {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 2px;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.65rem;
+}
