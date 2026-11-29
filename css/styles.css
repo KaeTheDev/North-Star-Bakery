@@ -399,3 +399,367 @@ summary:focus-visible {
         gap: 1.5rem;
     }
 }
+
+/* ==========================================================================
+   5. "Signature Country Loaf" Section (Mobile-First)
+   ========================================================================== */
+.signature-section {
+    background-color: var(--bg-stone);
+    padding: 3.5rem 1.25rem;
+}
+
+.signature-media {
+    max-width: var(--max-width);
+    margin: 0 auto 2rem;
+}
+
+.signature-media img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.signature-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.signature-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.signature-section h2 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+}
+
+.signature-copy {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--ink-body);
+    margin-bottom: 1.75rem;
+}
+
+.product-specs {
+    display: flex;
+    gap: 2.5rem;
+    padding: 1.25rem 0;
+    margin: 0 0 1.75rem;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.product-specs div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.product-specs dt {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+}
+
+.product-specs dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink-dark);
+}
+
+.btn-sage {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    background-color: var(--sage);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.925rem;
+    font-weight: 600;
+    border-radius: 3px;
+}
+
+.btn-sage:hover {
+    background-color: var(--sage-hover);
+}
+
+@media (min-width: 768px) {
+    .signature-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 3.5rem;
+        padding: 5rem 2rem;
+    }
+
+    .signature-media {
+        width: 100%;
+        margin: 0;
+    }
+
+    .signature-media img {
+        height: 420px;
+    }
+
+    .signature-content {
+        width: 100%;
+        margin: 0;
+    }
+
+    .signature-section h2 {
+        font-size: 2.8rem;
+    }
+}
+
+/* ==========================================================================
+   6. "Build Your Bakery Wishlist" Section (Mobile-First)
+   ========================================================================== */
+.bakery-wishlist-section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem;
+}
+
+.bakery-wishlist-section .eyebrow {
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.bakery-wishlist-section .section-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+}
+
+.bakery-wishlist-section > p:not(.eyebrow) {
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+}
+
+.wishlist-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1rem;
+    margin-bottom: 2rem;
+    background-color: var(--bg-stone);
+    border: 1px solid var(--border-light);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    cursor: pointer;
+}
+
+.wishlist-summary:hover {
+    border-color: var(--terracotta);
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+}
+
+.list-item {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-stone);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 1.25rem;
+}
+
+.list-item img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+}
+
+.category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.35rem;
+}
+
+.list-item h3 {
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-dark);
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+.favorite-btn {
+    align-self: flex-start;
+    padding: 0.55rem 0.9rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-light);
+    border-radius: 3px;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--terracotta);
+    cursor: pointer;
+}
+
+.favorite-btn:hover {
+    border-color: var(--terracotta);
+    background-color: var(--terracotta);
+    color: #ffffff;
+}
+
+.bakery-wishlist-section > a {
+    display: inline-block;
+    padding: 0.85rem 1.35rem;
+    background-color: var(--terracotta);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.925rem;
+    border-radius: 3px;
+}
+
+.bakery-wishlist-section > a:hover {
+    background-color: var(--terracotta-hover);
+}
+
+@media (min-width: 640px) {
+    .list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .bakery-wishlist-section {
+        padding: 5rem 2rem;
+    }
+
+    .bakery-wishlist-section .section-title {
+        font-size: 2.75rem;
+    }
+
+    .list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+}
+/* ==========================================================================
+   7. Baker Welcome Section (Mobile-First)
+   ========================================================================== */
+.baker-welcome {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem;
+}
+
+.head-baker-image {
+    margin-bottom: 1.75rem;
+}
+
+.head-baker-image img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.baker-welcome .eyebrow {
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.baker-welcome .section-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+}
+
+.baker-welcome-content p {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--ink-body);
+    margin-bottom: 1.25rem;
+}
+
+.baker-welcome-content audio {
+    width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+.transcript {
+    background-color: var(--bg-stone);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+}
+
+.transcript summary {
+    font-weight: 600;
+    font-size: 0.925rem;
+    color: var(--ink-dark);
+    cursor: pointer;
+}
+
+.transcript p {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.925rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+}
+
+@media (min-width: 768px) {
+    .baker-welcome {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        column-gap: 3.5rem;
+        row-gap: 1.25rem;
+        padding: 5rem 2rem;
+    }
+
+    .head-baker-image {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        margin-bottom: 0;
+    }
+
+    .head-baker-image img {
+        height: 400px;
+    }
+
+    .baker-welcome-content,
+    .transcript {
+        grid-column: 2;
+    }
+
+    .baker-welcome .section-title {
+        font-size: 2.75rem;
+    }
+}
