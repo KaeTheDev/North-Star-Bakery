@@ -1408,3 +1408,225 @@ summary:focus-visible {
         font-size: 3rem;
     }
 }
+/* ==========================================================================
+   16. Contact Page — Location & Request Form (Mobile-First)
+   ========================================================================== */
+.contact-details {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+.location-panel,
+.request-panel {
+    background-color: var(--bg-stone);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+
+.location-panel h2,
+.request-panel h2 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+}
+
+.map-figure {
+    margin: 0 0 1.5rem;
+}
+
+.map-figure img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.map-figure figcaption {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.location-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-block .eyebrow {
+    color: var(--sage);
+    margin-bottom: 0.25rem;
+}
+
+.detail-block address,
+.detail-block p {
+    font-style: normal;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-dark);
+    margin-bottom: 0.2rem;
+}
+
+.detail-block a {
+    color: var(--terracotta);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-block a:hover {
+    text-decoration: underline;
+}
+
+.map-link {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--terracotta);
+    border-radius: 3px;
+    color: var(--terracotta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.map-link:hover {
+    background-color: var(--terracotta);
+    color: #ffffff;
+}
+
+.form-intro {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    margin-bottom: 0.75rem;
+}
+
+.restore-status {
+    font-size: 0.875rem;
+    color: var(--sage);
+    font-weight: 600;
+    min-height: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.form-field {
+    margin-bottom: 1.15rem;
+}
+
+.form-field label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    margin-bottom: 0.4rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-light);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink-dark);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 1px;
+    border-color: var(--terracotta);
+}
+
+.form-group {
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 0 0 1.15rem;
+    background-color: var(--bg-cream);
+}
+
+.form-group legend {
+    padding: 0 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--terracotta);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.form-row .form-field {
+    margin-bottom: 0;
+}
+
+.error-message {
+    font-size: 0.825rem;
+    color: #a32c1d;
+    min-height: 1.1rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0;
+}
+
+.submit-btn {
+    padding: 0.85rem 1.5rem;
+    background-color: var(--terracotta);
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: var(--terracotta-hover);
+}
+
+.form-confirmation {
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    margin-top: 0.85rem;
+    margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+    .location-info,
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .contact-details {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+        gap: 2.5rem;
+        padding: 4.5rem 2rem;
+    }
+
+    .location-panel,
+    .request-panel {
+        padding: 2rem;
+    }
+
+    .location-info {
+        grid-template-columns: 1fr;
+    }
+}
