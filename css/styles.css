@@ -1217,3 +1217,88 @@ summary:focus-visible {
         font-size: 2.9rem;
     }
 }
+/* ==========================================================================
+   13. About Page — Sourcing Philosophy Section (Mobile-First)
+   ========================================================================== */
+.bakery-philosophy {
+    background-color: var(--bg-stone);
+    padding: 3.5rem 1.25rem;
+}
+
+.philosophy-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.bakery-philosophy .eyebrow {
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.bakery-philosophy .section-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+}
+
+.philosophy-lead {
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    max-width: 38rem;
+    margin: 0 0 2rem;
+}
+
+.bakery-philosophy .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.bakery-philosophy .card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+
+.card-number {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+}
+
+.bakery-philosophy .card h3 {
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.card-copy {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .bakery-philosophy {
+        padding: 4.5rem 2rem;
+    }
+
+    .bakery-philosophy .section-title {
+        font-size: 2.75rem;
+    }
+
+    .philosophy-lead {
+        margin: 0 0 2.25rem;
+    }
+
+    .bakery-philosophy .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
+}
