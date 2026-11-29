@@ -205,30 +205,31 @@ summary:focus-visible {
 .hero-section {
     background-color: var(--bg-espresso);
     color: var(--ink-light);
-    padding: 0 0 2.5rem;
+    padding-bottom: 2.5rem;
 }
 
-.hero-section picture {
+.hero-media {
     width: 100%;
     margin-bottom: 1.75rem;
 }
 
-.hero-section picture img {
+.hero-media img {
     width: 100%;
-    max-width: 100%;
     height: 260px;
     object-fit: cover;
 }
 
-.hero-section > *:not(picture) {
+.hero-content {
     max-width: var(--max-width);
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
 }
 
-.hero-section .eyebrow {
+.hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: #E5A97B;
     margin-bottom: 0.5rem;
 }
@@ -240,19 +241,23 @@ summary:focus-visible {
     margin-bottom: 1rem;
 }
 
-.hero-section h1 + p {
+.hero-lead {
     font-size: 1rem;
     line-height: 1.6;
     color: var(--ink-light-muted);
-    margin-left: 0;
-    margin-bottom: 1.5rem;
     max-width: 34rem;
+    margin-bottom: 1.5rem;
 }
 
-.hero-section a[href="products.html"] {
-    display: inline-flex;
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem 1.5rem;
+}
+
+.btn-primary {
+    display: inline-block;
     padding: 0.85rem 1.35rem;
     background-color: var(--terracotta);
     color: #ffffff;
@@ -260,16 +265,13 @@ summary:focus-visible {
     font-weight: 600;
     font-size: 0.925rem;
     border-radius: 3px;
-    margin-right: 1.25rem;
-    margin-bottom: 0.5rem;
-    transition: background-color 0.15s ease;
 }
 
-.hero-section a[href="products.html"]:hover {
+.btn-primary:hover {
     background-color: var(--terracotta-hover);
 }
 
-.hero-section a[href="contact.html"] {
+.hero-link {
     display: inline-block;
     color: #ffffff;
     text-decoration: none;
@@ -279,7 +281,7 @@ summary:focus-visible {
     border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.hero-section a[href="contact.html"]:hover {
+.hero-link:hover {
     border-bottom-color: #ffffff;
 }
 
@@ -288,33 +290,112 @@ summary:focus-visible {
         display: grid;
         grid-template-columns: 1.1fr 0.9fr;
         align-items: center;
-        column-gap: 2.5rem;
+        gap: 2.5rem;
         padding: 2.5rem 2rem;
     }
 
-    .hero-section picture {
-        grid-column: 1;
-        grid-row: 1 / 10;
+    .hero-media {
         margin-bottom: 0;
-        height: 100%;
     }
 
-    .hero-section picture img {
-        height: 100%;
-        min-height: 440px;
+    .hero-media img {
+        height: 440px;
         border-radius: 4px;
     }
 
-    .hero-section > *:not(picture) {
-        grid-column: 2;
+    .hero-content {
         width: 100%;
-        padding-left: 0;
-        padding-right: 0;
-        margin-left: 0;
-        margin-right: 0;
+        padding: 0;
+        margin: 0;
     }
 
     .hero-section h1 {
         font-size: 3.1rem;
+    }
+}
+
+/* ==========================================================================
+   4. "What We're Known For" Section (Mobile-First)
+   ========================================================================== */
+.known-for-section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem;
+}
+
+.known-for-section h2 {
+    font-size: 2.15rem;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+}
+
+.section-lead {
+    font-size: 1rem;
+    color: var(--ink-body);
+    max-width: 36rem;
+    margin-bottom: 2.25rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-light);
+    padding: 2rem 1.75rem;
+}
+
+.card-number {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 2.25rem;
+}
+
+.card h3 {
+    font-size: 1.45rem;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    margin-bottom: 1.75rem;
+}
+
+.card a {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink-dark);
+}
+
+.card a:hover {
+    color: var(--terracotta);
+}
+
+@media (min-width: 768px) {
+    .known-for-section {
+        padding: 5rem 2rem;
+    }
+
+    .known-for-section h2 {
+        font-size: 2.75rem;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
     }
 }

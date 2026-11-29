@@ -28,18 +28,21 @@
     </header>
 
     <main>
-       <section class="hero-section" aria-labelledby="hero-heading">
+     <section class="hero-section" aria-labelledby="hero-heading">
             <picture>
-                <source media="(min-width: 768px)" srcset="images/bakery-storefront_c.png">
-                <img src="images/bakery-feature-small.png"
-                    alt="North Star Bakery storefront with fresh bread and pastries on display" width="1200" height="800">
+                <source srcset="images/bakery-storefront_c.png" media="(min-width: 768px)">
+                <img src="images/bakery-feature-small.png" alt="Warm display case filled with fresh crusty sourdough loaves, braided bread, and golden croissants at North Star Bakery">
             </picture>
-            <p class="eyebrow">Your Neighborhood Bakehouse</p>
-            <h1 id="hero-heading">Freshly Baked, Daily in the Neighborhood</h1>
-            <p>Slow-fermented loaves, butter-rich pastries, and cakes for the moments worth gathering around.</p>
-            <div>
-                <a href="products.html" class="button">See today's bakes</a>
-                <a href="contact.html" class="button">Plan a pickup</a>
+
+            <div class="hero-content">
+                <p class="hero-eyebrow">Your Neighborhood Bakehouse</p>
+                <h1 id="hero-heading">Freshly Baked,<br>Daily in the<br>Neighborhood</h1>
+                <p class="hero-lead">Slow-fermented loaves, butter-rich pastries, and cakes for the moments worth gathering around.</p>
+
+                <div class="hero-actions">
+                    <a href="products.html" class="btn-primary">See today&rsquo;s bakes <span aria-hidden="true">&rarr;</span></a>
+                    <a href="contact.html" class="hero-link">Plan a pickup</a>
+                </div>
             </div>
         </section>
 
