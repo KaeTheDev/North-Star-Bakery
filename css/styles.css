@@ -1302,3 +1302,87 @@ summary:focus-visible {
         gap: 1.75rem;
     }
 }
+/* ==========================================================================
+   14. About Page — Meet The Bakers Section (Mobile-First)
+   ========================================================================== */
+.meet-bakers {
+    background-color: var(--bg-cream);
+    padding: 3.5rem 1.25rem;
+}
+
+.bakers-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.meet-bakers .eyebrow {
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.meet-bakers .section-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    color: var(--terracotta);
+    margin-bottom: 2rem;
+}
+
+.meet-bakers .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.meet-bakers .card {
+    background-color: var(--bg-stone);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+
+.meet-bakers .card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+}
+
+.role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.3rem;
+}
+
+.meet-bakers .card h3 {
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.baker-bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+    margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    .meet-bakers {
+        padding: 4.5rem 2rem;
+    }
+
+    .meet-bakers .section-title {
+        font-size: 2.75rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .meet-bakers .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
+}
