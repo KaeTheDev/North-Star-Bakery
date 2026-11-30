@@ -937,6 +937,12 @@ summary:focus-visible {
     border-radius: 4px;
     padding: 1.25rem;
 }
+.product-card[hidden] {
+    display: none;
+}
+.product-grid .product-card[hidden] {
+    display: none;
+}
 
 .product-card img {
     width: 100%;
