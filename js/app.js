@@ -138,3 +138,134 @@ document.addEventListener("DOMContentLoaded", () => {
     initProductsFilter();
     initProductsFavorites();
 });
+
+/* Contact form field validation and inline error feedback */
+const fieldRules = {
+    fullName: {
+        inputId: "full-name",
+        errorId: "full-name-error",
+        required: true,
+        message: "Please enter your full name."
+    },
+    email: {
+        inputId: "email-address",
+        errorId: "email-error",
+        required: true,
+        pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        message: "Please enter a valid email address."
+    },
+    pickupDate: {
+        inputId: "pickup-date",
+        errorId: "pickup-date-error",
+        required: true,
+        message: "Please select a pickup date."
+    },
+    itemDetails: {
+        inputId: "item-details",
+        errorId: "item-details-error",
+        required: true,
+        message: "Please tell us which bakes and quantities you would like."
+    }
+};
+
+function getFormValues(form) {
+    return {
+        fullName: form.querySelector("#full-name")?.value ?? "",
+        email: form.querySelector("#email-address")?.value ?? "",
+        pickupDate: form.querySelector("#pickup-date")?.value ?? "",
+        requestType: form.querySelector("#request-type")?.value ?? "pre-order",
+        itemDetails: form.querySelector("#item-details")?.value ?? "",
+        dietaryNotes: form.querySelector("#dietary-notes")?.value ?? ""
+    };
+}
+
+function validateField(fieldKey, rawValue) {
+    const rule = fieldRules[fieldKey];
+    if (!rule) {
+        return "";
+    }
+
+    const value = typeof rawValue === "string" ? rawValue.trim() : "";
+
+    if (rule.required && value === "") {
+        return rule.message;
+    }
+
+    if (rule.pattern && value !== "" && !rule.pattern.test(value)) {
+        return rule.message;
+    }
+
+    return "";
+}
+
+function showFieldError(fieldKey, message) {
+    const rule = fieldRules[fieldKey];
+    if (!rule) {
+        return;
+    }
+
+    const inputEl = document.getElementById(rule.inputId);
+    const errorEl = document.getElementById(rule.errorId);
+
+    if (errorEl) {
+        errorEl.textContent = message;
+    }
+
+    if (inputEl) {
+        inputEl.setAttribute("aria-invalid", String(Boolean(message)));
+    }
+}
+
+function validateAllFields(values) {
+    let allValid = true;
+    let firstInvalidInput = null;
+
+    Object.keys(fieldRules).forEach((fieldKey) => {
+        const errorMessage = validateField(fieldKey, values[fieldKey]);
+        showFieldError(fieldKey, errorMessage);
+
+        if (errorMessage) {
+            allValid = false;
+            if (!firstInvalidInput) {
+                firstInvalidInput = document.getElementById(fieldRules[fieldKey].inputId);
+            }
+        }
+    });
+
+    if (firstInvalidInput) {
+        firstInvalidInput.focus();
+    }
+
+    return allValid;
+}
+
+function initContactValidation() {
+    const form = document.getElementById("bakery-request-form");
+    if (!form) {
+        return;
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const confirmationEl = form.querySelector(".form-confirmation");
+        const values = getFormValues(form);
+        const isValid = validateAllFields(values);
+
+        if (!isValid) {
+            if (confirmationEl) {
+                confirmationEl.textContent = "Please fix the highlighted fields above before submitting.";
+            }
+            return;
+        }
+
+        if (confirmationEl) {
+            confirmationEl.textContent = `Request ready for ${values.fullName.trim()} (${values.requestType}) — pickup date ${values.pickupDate}.`;
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initProductsFilter();
+    initProductsFavorites();
+    initContactValidation();
+});
