@@ -269,3 +269,76 @@ document.addEventListener("DOMContentLoaded", () => {
     initProductsFavorites();
     initContactValidation();
 });
+
+/* Form draft persistence in localStorage and full app init */
+function saveFormDraft(values) {
+    try {
+        localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(values));
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+function restoreFormDraft(form) {
+    const statusEl = form.querySelector(".restore-status");
+
+    try {
+        const raw = localStorage.getItem(STORAGE_KEYS.draft);
+        if (!raw) {
+            return;
+        }
+
+        const draft = JSON.parse(raw);
+        if (!draft || typeof draft !== "object") {
+            return;
+        }
+
+        const fieldMap = {
+            fullName: "#full-name",
+            email: "#email-address",
+            pickupDate: "#pickup-date",
+            requestType: "#request-type",
+            itemDetails: "#item-details",
+            dietaryNotes: "#dietary-notes"
+        };
+
+        let restoredAny = false;
+        Object.entries(fieldMap).forEach(([key, selector]) => {
+            const el = form.querySelector(selector);
+            if (el && typeof draft[key] === "string" && draft[key] !== "") {
+                el.value = draft[key];
+                restoredAny = true;
+            }
+        });
+
+        if (restoredAny && statusEl) {
+            statusEl.textContent = "Restored your saved request details from this browser.";
+        }
+    } catch {
+        // Ignore malformed storage data
+    }
+}
+
+function initContactDraftStorage() {
+    const form = document.getElementById("bakery-request-form");
+    if (!form) {
+        return;
+    }
+
+    restoreFormDraft(form);
+
+    form.addEventListener("input", () => {
+        saveFormDraft(getFormValues(form));
+    });
+
+    form.addEventListener("change", () => {
+        saveFormDraft(getFormValues(form));
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initProductsFilter();
+    initProductsFavorites();
+    initContactValidation();
+    initContactDraftStorage();
+});
